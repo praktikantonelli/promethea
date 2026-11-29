@@ -1,6 +1,3 @@
-# Inbound Ports and Adapters
+# Inbound Adapters
 
-Inbound requests are requests coming from outside that need to be handled by the application. For example, HTTP requests made by a user are inbound requests. 
-
-# Current Ports and Adapters
-- REST API
+The app only has one inbound adapter and no explicit inbound port, because that port is defined by the application use cases. 
