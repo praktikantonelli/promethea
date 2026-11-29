@@ -1,7 +1,5 @@
 //! Sample backend code.
-use askama::Template;
 use axum::body::Body;
-use axum::extract::Query;
 use axum::http::{Request, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::get;
@@ -90,53 +88,6 @@ impl IntoResponse for AppError {
             |body| (status, Html(body)).into_response(),
         )
     }
-}
-
-/// Handler for "/" route with query.
-#[derive(Debug, Deserialize)]
-struct IndexHandlerQuery {
-    /// name, supplied via input field.
-    #[serde(default)]
-    name: String,
-}
-
-/// The axum handler for the root index.html.
-async fn index_handler(
-    Query(query): Query<IndexHandlerQuery>,
-) -> Result<impl IntoResponse, AppError> {
-    /// Template struct for askama's HTML template.
-    #[derive(Debug, Template)]
-    #[template(path = "index.html")]
-    struct Tmpl {
-        /// name parameter.
-        name: String,
-    }
-
-    let template = Tmpl { name: query.name };
-    Ok(Html(template.render()?))
-}
-
-/// Handler for "/greet" route with query.
-#[derive(Debug, Deserialize)]
-struct GreetingHandlerQuery {
-    /// name, supplied via input field.
-    name: String,
-}
-
-/// The axum handler for the greet request.
-async fn greeting_handler(
-    Query(query): Query<GreetingHandlerQuery>,
-) -> Result<impl IntoResponse, AppError> {
-    /// Template struct for askama's HTML template.
-    #[derive(Debug, Template)]
-    #[template(path = "greet.html")]
-    struct Tmpl {
-        /// name parameter.
-        name: String,
-    }
-
-    let template = Tmpl { name: query.name };
-    Ok(Html(template.render()?))
 }
 
 /// Sample templated struct returned by a GET request.

@@ -281,6 +281,18 @@ dependencies = [
 [[package]]
 name = "inbound"
 version = "0.1.0"
+dependencies = [
+ "askama",
+ "axum",
+ "pretty-error-debug",
+ "serde",
+ "thiserror",
+ "tokio",
+ "tower-http",
+ "tower-livereload",
+ "tracing",
+ "tracing-subscriber",
+]
 
 [[package]]
 name = "itoa"
