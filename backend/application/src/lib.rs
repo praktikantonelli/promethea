@@ -1,6 +1,9 @@
 //! `application`, the application layer of the project.
 
+/// All ports (contracts) that the software must fulfill.
 mod ports;
-pub use ports::outbound::fs::FileSystemPort;
-pub use ports::outbound::metadata::MetadataProviderPort;
-pub use ports::outbound::repository::RepositoryPort;
+
+// Re-exports
+pub use ports::fs::FileSystemPort;
+pub use ports::metadata::MetadataProviderPort;
+pub use ports::repository::RepositoryPort;
