@@ -1,4 +1,13 @@
 //! `inbound`.
 
-/// The port and adapter dealing with the web server.
-pub mod http;
+/// All HTTP route definitions, mapping to handlers.
+pub mod routes;
+
+/// axum state management.
+pub mod state;
+
+/// error mapping from application to REST API.
+pub mod error;
+
+/// all handler definitions.
+pub mod handlers;
