@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["domain", "inbound", "outbound", "server"]
+members = ["application", "domain", "inbound", "outbound", "server"]
 
 [workspace.package]
 rust-version = "1.93"
