@@ -92,3 +92,6 @@ single_call_fn = "allow"
 
 # allow single character identifiers, some macros do that and can't be overridden
 min_ident_chars = "allow"
+
+# allow an item's name inside a module to start with the module name
+module_name_repetition = "allow"
