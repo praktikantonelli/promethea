@@ -12,6 +12,10 @@ pub struct GreetingHandlerQuery {
 }
 
 /// The axum handler for the greet request.
+///
+/// # Errors
+/// Returns an error if rendering the template fails.
+#[inline]
 pub async fn greeting_handler(
     Query(query): Query<GreetingHandlerQuery>,
 ) -> Result<impl IntoResponse, AppError> {
