@@ -3,6 +3,10 @@ use askama::Template;
 use axum::response::{Html, IntoResponse};
 
 /// A sample axum handler that returns a custom struct with a HTML template.
+///
+/// # Errors
+/// Returns an error if rendering the template fails.
+#[inline]
 pub async fn book_handler() -> Result<impl IntoResponse, AppError> {
     let title = "A Memory of Light".into();
     let authors = vec![
