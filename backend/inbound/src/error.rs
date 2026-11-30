@@ -14,6 +14,7 @@ pub enum AppError {
 }
 
 impl IntoResponse for AppError {
+    #[inline]
     fn into_response(self) -> Response {
         #[derive(Debug, Template)]
         #[template(path = "error.html")]
