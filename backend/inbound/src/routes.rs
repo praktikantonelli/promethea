@@ -18,7 +18,7 @@ pub fn router() -> Router {
     let app = Router::new()
         .route("/", get(index_handler))
         .route("/get-book", get(book_handler))
-        .route("/greet", get(greeting_handler))
+        .route("/greet-me", get(greeting_handler))
         .nest_service(
             "/static",
             ServeDir::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../frontend")),
