@@ -2,10 +2,12 @@ use askama::Template;
 use serde::Deserialize;
 
 use axum::extract::Query;
+use axum::response::{Html, IntoResponse};
 
+use crate::error::AppError;
 /// Handler for "/" route with query.
 #[derive(Debug, Deserialize)]
-struct IndexHandlerQuery {
+pub struct IndexHandlerQuery {
     /// name, supplied via input field.
     #[serde(default)]
     name: String,

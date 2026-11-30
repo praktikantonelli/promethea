@@ -1,6 +1,12 @@
+use askama::Template;
+use axum::extract::Query;
+use axum::response::{Html, IntoResponse};
+use serde::Deserialize;
+
+use crate::error::AppError;
 /// Handler for "/greet" route with query.
 #[derive(Debug, Deserialize)]
-struct GreetingHandlerQuery {
+pub struct GreetingHandlerQuery {
     /// name, supplied via input field.
     name: String,
 }
