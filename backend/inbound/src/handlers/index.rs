@@ -14,6 +14,10 @@ pub struct IndexHandlerQuery {
 }
 
 /// The axum handler for the root index.html.
+///
+/// # Errors
+/// Returns an error if rendering the template fails.
+#[inline]
 pub async fn index_handler(
     Query(query): Query<IndexHandlerQuery>,
 ) -> Result<impl IntoResponse, AppError> {
