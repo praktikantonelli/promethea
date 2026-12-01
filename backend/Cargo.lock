@@ -284,14 +284,10 @@ version = "0.1.0"
 dependencies = [
  "askama",
  "axum",
- "pretty-error-debug",
  "serde",
  "thiserror",
- "tokio",
  "tower-http",
  "tower-livereload",
- "tracing",
- "tracing-subscriber",
 ]
 
 [[package]]
@@ -517,15 +513,11 @@ dependencies = [
 name = "server"
 version = "0.1.0"
 dependencies = [
- "askama",
  "axum",
  "inbound",
  "pretty-error-debug",
- "serde",
  "thiserror",
  "tokio",
- "tower-http",
- "tower-livereload",
  "tracing",
  "tracing-subscriber",
 ]
