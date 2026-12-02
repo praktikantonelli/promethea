@@ -1,20 +1,25 @@
 use crate::{FileSystemPort, MetadataProviderPort, RepositoryPort};
-use std::sync::Arc;
 
 /// A sample use-case that accesses all ports.
-pub struct DummyUseCase {
-    file_system: Arc<dyn FileSystemPort>,
-    repository: Arc<dyn RepositoryPort>,
-    metadata_provider: Arc<dyn MetadataProviderPort>,
+pub struct DummyUseCase<F, R, M>
+where
+    F: FileSystemPort,
+    R: RepositoryPort,
+    M: MetadataProviderPort,
+{
+    file_system: F,
+    repository: R,
+    metadata_provider: M,
 }
 
-impl DummyUseCase {
+impl<F, R, M> DummyUseCase<F, R, M>
+where
+    F: FileSystemPort,
+    R: RepositoryPort,
+    M: MetadataProviderPort,
+{
     /// Create an instance of this use-case.
-    pub fn new(
-        file_system: Arc<dyn FileSystemPort>,
-        repository: Arc<dyn RepositoryPort>,
-        metadata_provider: Arc<dyn MetadataProviderPort>,
-    ) -> Self {
+    pub fn new(file_system: F, repository: R, metadata_provider: M) -> Self {
         Self {
             file_system,
             repository,
