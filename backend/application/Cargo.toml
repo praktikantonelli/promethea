@@ -11,6 +11,7 @@ description = "Promethea's application layer"
 readme = "README.md"
 
 [dependencies]
+thiserror = { workspace = true }
 
 [lints]
 workspace = true
