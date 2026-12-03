@@ -29,6 +29,9 @@ where
 
     /// Execute the use-case.
     pub fn execute(&self) -> Result<DummyOutput, DummyError> {
+        self.file_system.some_method();
+        self.repository.some_method();
+        self.metadata_provider.some_method();
         Ok(DummyOutput)
     }
 }
