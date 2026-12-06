@@ -14,7 +14,7 @@ use tower_livereload::LiveReloadLayer;
     clippy::missing_inline_in_public_items,
     reason = "axum setup function, called once"
 )]
-pub fn router() -> Router {
+pub fn create_router() -> Router {
     let app = Router::new()
         .route("/", get(index_handler))
         .route("/get-book", get(book_handler))
