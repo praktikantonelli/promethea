@@ -4,7 +4,7 @@ use application::{
 
 /// The server's state that handles all HTTP requests.
 pub struct AppState<F: FileSystemPort, R: RepositoryPort, M: MetadataProviderPort> {
-    dummy_usecase: DummyUseCase<F, R, M>,
+    pub dummy_usecase: DummyUseCase<F, R, M>,
 }
 
 impl<F: FileSystemPort, R: RepositoryPort, M: MetadataProviderPort> AppState<F, R, M> {
