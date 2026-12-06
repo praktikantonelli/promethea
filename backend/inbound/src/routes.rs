@@ -2,9 +2,14 @@ use crate::error::AppError;
 use crate::handlers::book::book_handler;
 use crate::handlers::greet::greeting_handler;
 use crate::handlers::index::index_handler;
+use crate::state::AppState;
 use axum::body::Body;
 use axum::http::Request;
 use axum::{Router, routing::get};
+use outbound::fs::FileSystemAdapter;
+use outbound::metadata::MetadataProviderAdapter;
+use outbound::repository::RepositoryAdapter;
+use std::sync::Arc;
 use tower_http::{services::ServeDir, trace::TraceLayer};
 #[cfg(debug_assertions)]
 use tower_livereload::LiveReloadLayer;
@@ -15,10 +20,17 @@ use tower_livereload::LiveReloadLayer;
     reason = "axum setup function, called once"
 )]
 pub fn create_router() -> Router {
+    let file_system = FileSystemAdapter {};
+    let repository = RepositoryAdapter {};
+    let metadata_provider = MetadataProviderAdapter {};
+
+    let state = Arc::new(AppState::new(file_system, repository, metadata_provider));
+
     let app = Router::new()
         .route("/", get(index_handler))
         .route("/get-book", get(book_handler))
         .route("/greet-me", get(greeting_handler))
+        .with_state(state)
         .nest_service(
             "/static",
             ServeDir::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../frontend")),
