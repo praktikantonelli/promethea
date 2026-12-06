@@ -11,6 +11,9 @@ pub enum AppError {
     /// could not render template.
     #[error("Failed to render HTML!")]
     Render(#[from] askama::Error),
+    /// command failed.
+    #[error("Failed to execute command")]
+    Command,
 }
 
 impl IntoResponse for AppError {
@@ -26,6 +29,7 @@ impl IntoResponse for AppError {
         let status = match self {
             Self::NotFound => StatusCode::NOT_FOUND,
             Self::Render(_) => StatusCode::INTERNAL_SERVER_ERROR,
+            Self::Command => StatusCode::INTERNAL_SERVER_ERROR,
         };
         let tmpl = Tmpl { err: self };
         tmpl.render().map_or_else(

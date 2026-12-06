@@ -18,6 +18,7 @@
     {%- match err -%}
         {% when AppError::NotFound -%}
         {% when AppError::Render(err) -%}
+        {% when AppError::Command -%}
             <pre>{{ err }}</pre>
     {%- endmatch -%}
 
