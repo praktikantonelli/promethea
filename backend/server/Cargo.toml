@@ -11,15 +11,14 @@ description = "The web server backend binary for Promethea"
 readme = "README.md"
 
 [dependencies]
-axum = "0.8.9"
 tracing = { workspace = true }
 thiserror = { workspace = true }
 tracing-subscriber = { version = "0.3.23" }
-tokio = { version = "1.52.3", features = ["rt-multi-thread", "macros", "net"] }
+tokio = { workspace = true }
+inbound = { path = "../inbound/" }
 
 # These depenendies are simply used for a better user experience, having access logs in the
 # console, and error messages if anything goes wrong, e.g. if the port is already in use.
 pretty-error-debug = "0.3.1"
-inbound = { path = "../inbound/" }
 [lints]
 workspace = true
