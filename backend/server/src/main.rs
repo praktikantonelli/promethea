@@ -1,26 +1,19 @@
 //! Sample backend code.
-use axum::serve;
-use inbound::routes::router;
+use inbound::serve;
 use std::io::Error as IOError;
-use tokio::net::TcpListener;
-use tracing::{Level, info};
+use std::net::SocketAddr;
+use tracing::Level;
 
 #[tokio::main]
 async fn main() -> Result<(), PrometheaError> {
     tracing_subscriber::fmt()
         .with_max_level(Level::DEBUG)
         .init();
-    let app = router();
 
-    // In a real application you would most likely read the configuration from a config file.
-    let listener = TcpListener::bind("127.0.0.1:8080")
-        .await
-        .map_err(PrometheaError::Bind)?;
+    let address = SocketAddr::from(([127, 0, 0, 1], 8080));
 
-    if let Ok(addr) = listener.local_addr() {
-        info!("Listening on http://{addr}/");
-    }
-    serve(listener, app).await.map_err(PrometheaError::Run)
+    serve(address).await?;
+    Ok(())
 }
 
 /// A custom error type.
@@ -28,8 +21,5 @@ async fn main() -> Result<(), PrometheaError> {
 enum PrometheaError {
     /// could not bind socket.
     #[error("Could not bind TCP listener: {0}")]
-    Bind(#[source] IOError),
-    /// could not run server.
-    #[error("Could not run HTTP server: {0}")]
-    Run(#[source] IOError),
+    Bind(#[from] IOError),
 }
