@@ -1,11 +1,15 @@
 use crate::error::AppError;
 use crate::handlers::book::book_handler;
+use crate::handlers::dummy::dummy_handler;
 use crate::handlers::greet::greeting_handler;
 use crate::handlers::index::index_handler;
 use crate::state::AppState;
 use axum::body::Body;
 use axum::http::Request;
-use axum::{Router, routing::get};
+use axum::{
+    Router,
+    routing::{get, post},
+};
 use outbound::fs::FileSystemAdapter;
 use outbound::metadata::MetadataProviderAdapter;
 use outbound::repository::RepositoryAdapter;
@@ -30,6 +34,7 @@ pub fn create_router() -> Router {
         .route("/", get(index_handler))
         .route("/get-book", get(book_handler))
         .route("/greet-me", get(greeting_handler))
+        .route("/dummy", post(dummy_handler))
         .with_state(state)
         .nest_service(
             "/static",
