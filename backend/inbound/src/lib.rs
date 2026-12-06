@@ -11,3 +11,7 @@ pub mod error;
 
 /// all handler definitions.
 pub mod handlers;
+
+/// axum server setup.
+mod server;
+pub use server::serve;

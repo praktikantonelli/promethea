@@ -8,6 +8,7 @@ rust-version = "1.93"
 [workspace.dependencies]
 tracing = "0.1.44"
 thiserror = "2.0.21"
+tokio = { version = "1.52.3", features = ["rt-multi-thread", "macros", "net"] }
 
 [workspace.lints.rust]
 # enable all Rust lints

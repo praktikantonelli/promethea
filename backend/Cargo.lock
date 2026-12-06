@@ -291,6 +291,7 @@ dependencies = [
  "outbound",
  "serde",
  "thiserror",
+ "tokio",
  "tower-http",
  "tower-livereload",
 ]
