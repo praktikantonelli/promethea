@@ -1,6 +1,11 @@
 use application::MetadataProviderPort;
+use tracing::info;
 
 /// The adapter that implements the metadata provider contract.
 pub struct MetadataProviderAdapter {}
 
-impl MetadataProviderPort for MetadataProviderAdapter {}
+impl MetadataProviderPort for MetadataProviderAdapter {
+    fn some_method(&self) {
+        info!("In metadata provider adapter!");
+    }
+}

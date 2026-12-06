@@ -376,6 +376,7 @@ name = "outbound"
 version = "0.1.0"
 dependencies = [
  "application",
+ "tracing",
 ]
 
 [[package]]
