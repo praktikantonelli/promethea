@@ -285,8 +285,10 @@ dependencies = [
 name = "inbound"
 version = "0.1.0"
 dependencies = [
+ "application",
  "askama",
  "axum",
+ "outbound",
  "serde",
  "thiserror",
  "tower-http",
