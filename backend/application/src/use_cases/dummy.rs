@@ -33,6 +33,7 @@ where
     }
 
     /// Execute the use-case.
+    #[inline]
     pub fn execute(&self) -> DummyOutput {
         self.file_system.some_method();
         self.repository.some_method();
@@ -41,4 +42,6 @@ where
     }
 }
 
+/// Some dummy output.
+#[derive(Debug, Clone, Copy)]
 pub struct DummyOutput;
