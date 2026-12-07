@@ -2,7 +2,8 @@ use application::FileSystemPort;
 use tracing::info;
 
 /// The adapter that implements the file system contract.
-pub struct FileSystemAdapter {}
+#[derive(Clone, Copy, Debug)]
+pub struct FileSystemAdapter;
 
 impl FileSystemPort for FileSystemAdapter {
     fn some_method(&self) {
