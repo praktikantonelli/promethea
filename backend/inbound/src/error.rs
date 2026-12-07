@@ -28,8 +28,7 @@ impl IntoResponse for AppError {
 
         let status = match self {
             Self::NotFound => StatusCode::NOT_FOUND,
-            Self::Render(_) => StatusCode::INTERNAL_SERVER_ERROR,
-            Self::Command => StatusCode::INTERNAL_SERVER_ERROR,
+            Self::Render(_) | Self::Command => StatusCode::INTERNAL_SERVER_ERROR,
         };
         let tmpl = Tmpl { err: self };
         tmpl.render().map_or_else(
