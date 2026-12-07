@@ -9,9 +9,9 @@ pub async fn dummy_handler<F, R, M>(
     State(state): State<Arc<AppState<F, R, M>>>,
 ) -> impl IntoResponse
 where
-    F: FileSystemPort,
-    R: RepositoryPort,
-    M: MetadataProviderPort,
+    F: FileSystemPort + Sync,
+    R: RepositoryPort + Sync,
+    M: MetadataProviderPort + Sync,
 {
     state.dummy_usecase.execute();
 }
