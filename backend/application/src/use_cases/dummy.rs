@@ -1,14 +1,18 @@
 use crate::{FileSystemPort, MetadataProviderPort, RepositoryPort};
 
 /// A sample use-case that accesses all ports.
+#[derive(Debug)]
 pub struct DummyUseCase<F, R, M>
 where
     F: FileSystemPort,
     R: RepositoryPort,
     M: MetadataProviderPort,
 {
+    /// The interface to the file system.
     file_system: F,
+    /// The interface to the repository.
     repository: R,
+    /// The interface to the metadata provider.
     metadata_provider: M,
 }
 
@@ -19,7 +23,8 @@ where
     M: MetadataProviderPort,
 {
     /// Create an instance of this use-case.
-    pub fn new(file_system: F, repository: R, metadata_provider: M) -> Self {
+    #[inline]
+    pub const fn new(file_system: F, repository: R, metadata_provider: M) -> Self {
         Self {
             file_system,
             repository,
