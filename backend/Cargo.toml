@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["domain", "inbound", "outbound", "server"]
+members = ["application", "domain", "inbound", "outbound", "server"]
 
 [workspace.package]
 rust-version = "1.93"
@@ -8,6 +8,7 @@ rust-version = "1.93"
 [workspace.dependencies]
 tracing = "0.1.44"
 thiserror = "2.0.21"
+tokio = { version = "1.52.3", features = ["rt-multi-thread", "macros", "net"] }
 
 [workspace.lints.rust]
 # enable all Rust lints
@@ -92,3 +93,6 @@ single_call_fn = "allow"
 
 # allow single character identifiers, some macros do that and can't be overridden
 min_ident_chars = "allow"
+
+# allow an item's name inside a module to start with the module name
+module_name_repetitions = "allow"

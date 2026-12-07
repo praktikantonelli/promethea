@@ -11,6 +11,8 @@ description = "Promethea's outbound ports and adapters"
 readme = "README.md"
 
 [dependencies]
+application = { path = "../application/" }
+tracing = { workspace = true }
 
 [lints]
 workspace = true
