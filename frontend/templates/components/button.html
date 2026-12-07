@@ -1,0 +1,6 @@
+{% macro button(label, method, endpoint, target, swap="innerHTML") %}
+{# Creates a button component with a blue background and white text (to show that it is indeed being used) #}
+<button style="background:#3630a3;color:white" type="button" class="btn btn-primary" hx-{{ method }}="{{ endpoint }}" hx-target="{{ target }}" hx-swap="{{ swap }}" hx-disabled-elt="this">
+  {{ label }}
+</button>
+{% endmacro %}
