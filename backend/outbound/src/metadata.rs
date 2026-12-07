@@ -6,6 +6,7 @@ use tracing::info;
 pub struct MetadataProviderAdapter;
 
 impl MetadataProviderPort for MetadataProviderAdapter {
+    #[inline]
     fn some_method(&self) {
         info!("In metadata provider adapter!");
     }

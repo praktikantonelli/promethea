@@ -6,6 +6,7 @@ use tracing::info;
 pub struct RepositoryAdapter;
 
 impl RepositoryPort for RepositoryAdapter {
+    #[inline]
     fn some_method(&self) {
         info!("In repository adapter!");
     }

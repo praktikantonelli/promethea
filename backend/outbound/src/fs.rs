@@ -6,6 +6,7 @@ use tracing::info;
 pub struct FileSystemAdapter;
 
 impl FileSystemPort for FileSystemAdapter {
+    #[inline]
     fn some_method(&self) {
         info!("In file system adapter!");
     }
