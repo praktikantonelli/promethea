@@ -33,15 +33,12 @@ where
     }
 
     /// Execute the use-case.
-    pub fn execute(&self) -> Result<DummyOutput, DummyError> {
+    pub fn execute(&self) -> DummyOutput {
         self.file_system.some_method();
         self.repository.some_method();
         self.metadata_provider.some_method();
-        Ok(DummyOutput)
+        DummyOutput
     }
 }
-
-#[derive(thiserror::Error, Debug)]
-pub enum DummyError {}
 
 pub struct DummyOutput;
