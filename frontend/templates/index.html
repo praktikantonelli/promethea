@@ -35,7 +35,7 @@
       <div id="sample">I will be replaced</div>
     </p>
     <p>
-      <button hx-get="/get-book" hx-target="#book">Get book</button>
+      {{ ui::button(label="Get book", method="get", endpoint="/get-book", target="#book")}}
       <div id="book">Replace me with a book</div>
     </p
 {%- endblock -%}
