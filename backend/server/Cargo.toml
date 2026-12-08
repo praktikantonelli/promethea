@@ -10,6 +10,10 @@ repository = "https://github.com/praktikantonelli/promethea"
 description = "The web server backend binary for Promethea"
 readme = "README.md"
 
+[lib]
+name = "config"
+path = "src/config.rs"
+
 [dependencies]
 tracing = { workspace = true }
 thiserror = { workspace = true }
