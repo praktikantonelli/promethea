@@ -1,4 +1,5 @@
 //! Sample backend code.
+use config::load_config;
 use inbound::serve;
 use std::io::Error as IOError;
 use std::net::SocketAddr;
@@ -9,6 +10,8 @@ async fn main() -> Result<(), PrometheaError> {
     tracing_subscriber::fmt()
         .with_max_level(Level::DEBUG)
         .init();
+
+    let server_config = load_config()?;
 
     let address = SocketAddr::from(([127, 0, 0, 1], 8080));
 
