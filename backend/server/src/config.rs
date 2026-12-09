@@ -14,3 +14,12 @@ struct Config {
     /// The server's port where the REST API will run.
     port: u16,
 }
+
+impl Default for Config {
+    fn default() -> Self {
+        Self {
+            log_level: Level::INFO,
+            port: 8080,
+        }
+    }
+}
