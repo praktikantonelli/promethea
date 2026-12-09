@@ -17,7 +17,7 @@ tower-http = { version = "0.7.1", features = ["fs", "trace"] }
 tower-livereload = "0.10"
 tokio = { workspace = true }
 askama = "0.16.1"
-serde = { version = "1.0.217", features = ["derive"] }
+serde = { workspace = true }
 application = { path = "../application/" }
 outbound = { path = "../outbound/" }
 
