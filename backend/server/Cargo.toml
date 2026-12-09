@@ -21,7 +21,7 @@ tracing-subscriber = { version = "0.3.23" }
 tokio = { workspace = true }
 inbound = { path = "../inbound/" }
 dirs = "7.0.0"
-figment = "0.10.19"
+figment = { version = "0.10.19", features = ["json"] }
 serde = { workspace = true }
 
 # These depenendies are simply used for a better user experience, having access logs in the
