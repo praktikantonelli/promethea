@@ -21,6 +21,8 @@ tracing-subscriber = { version = "0.3.23" }
 tokio = { workspace = true }
 inbound = { path = "../inbound/" }
 dirs = "7.0.0"
+figment = "0.10.19"
+serde = { workspace = true }
 
 # These depenendies are simply used for a better user experience, having access logs in the
 # console, and error messages if anything goes wrong, e.g. if the port is already in use.
