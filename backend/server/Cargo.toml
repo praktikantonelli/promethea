@@ -23,6 +23,7 @@ inbound = { path = "../inbound/" }
 dirs = "7.0.0"
 figment = { version = "0.10.19", features = ["json"] }
 serde = { workspace = true }
+serde_with = "3.25.0"
 
 # These depenendies are simply used for a better user experience, having access logs in the
 # console, and error messages if anything goes wrong, e.g. if the port is already in use.
