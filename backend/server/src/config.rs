@@ -2,7 +2,9 @@ use serde::{Deserialize, Serialize};
 use serde_with::{DisplayFromStr, serde_as};
 use tracing::Level;
 
-pub fn load_config() -> Result<Config, figment::Error> {}
+pub fn load_config() -> Result<Config, figment::Error> {
+    Ok(Config::default())
+}
 
 /// A collection of config values for the application.
 #[serde_as]
