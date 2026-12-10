@@ -20,7 +20,7 @@ thiserror = { workspace = true }
 tracing-subscriber = { version = "0.3.23" }
 tokio = { workspace = true }
 inbound = { path = "../inbound/" }
-dirs = "7.0.0"
+path-lib = "1.3.0"
 figment = { version = "0.10.19", features = ["json"] }
 serde = { workspace = true }
 serde_with = "3.25.0"
