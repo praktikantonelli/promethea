@@ -8,7 +8,6 @@ use figment::{
 };
 use path_lib::App;
 use serde::{Deserialize, Serialize};
-use serde_with::{DisplayFromStr, serde_as};
 use std::io::Error as IOError;
 use std::{
     fs::{File, create_dir_all},
@@ -50,11 +49,10 @@ pub fn load_config() -> Result<Config, ConfigError> {
 }
 
 /// A collection of config values for the application.
-#[serde_as]
 #[derive(Serialize, Deserialize, Copy, Clone, Debug)]
 pub struct Config {
     /// The default log level.
-    #[serde_as(as = "DisplayFromStr")]
+    #[serde(with = "display_from_str")]
     log_level: Level,
     /// The server's port where the REST API will run.
     port: u16,
@@ -101,4 +99,35 @@ pub enum ConfigError {
     /// deserialization failed.
     #[error("Failed to deserializie config")]
     Deserialize(#[from] figment::Error),
+}
+
+/// module containing same logic as `serde_with`, to serialize and deserialize enum variants.
+#[allow(clippy::inline_modules, reason = "used only here")]
+mod display_from_str {
+    use serde::de::Error as serde_Error;
+    use serde::{Deserialize as _, Deserializer, Serializer};
+    use std::{fmt::Display, str::FromStr};
+
+    #[allow(unreachable_pub, reason = "only used here")]
+    /// Serializes any value that implements the `Display` trait.
+    pub fn serialize<T, S>(value: &T, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        T: Display,
+        S: Serializer,
+    {
+        serializer.collect_str(value)
+    }
+
+    #[allow(unreachable_pub, reason = "only used here")]
+    /// Deserializes any value that implements the `FromStr` trait.
+    pub fn deserialize<'de, T, D>(deserializer: D) -> Result<T, D::Error>
+    where
+        T: FromStr,
+        T::Err: Display,
+        D: Deserializer<'de>,
+    {
+        String::deserialize(deserializer)?
+            .parse()
+            .map_err(serde_Error::custom)
+    }
 }
