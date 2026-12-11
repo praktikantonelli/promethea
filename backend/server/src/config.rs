@@ -20,6 +20,7 @@ use tracing::Level;
 /// Returns an error if the config cannot be created, for example because the runtime path is
 /// invalid.
 #[inline]
+#[allow(clippy::result_large_err, reason = "rarely used")]
 pub fn load_config() -> Result<Config, ConfigError> {
     let app_base = App::new("promethea")?;
     let config_path = app_base.config();
