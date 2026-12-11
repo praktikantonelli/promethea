@@ -3,7 +3,7 @@ resolver = "3"
 members = ["application", "domain", "inbound", "outbound", "server"]
 
 [workspace.package]
-rust-version = "1.93"
+rust-version = "1.100"
 
 [workspace.dependencies]
 tracing = "0.1.44"
@@ -31,7 +31,7 @@ missing_docs = { level = "warn", priority = -1 }
 missing_debug_implementations = { level = "warn", priority = -1 }
 missing_copy_implementations = { level = "warn", priority = -1 }
 unreachable_pub = { level = "warn", priority = -1 }
-unused_crate_dependencies = { level = "warn", priority = -1 }
+unused_crate_dependencies = "allow"
 unused_extern_crates = { level = "warn", priority = -1 }
 unused_import_braces = { level = "warn", priority = -1 }
 unused_lifetimes = { level = "warn", priority = -1 }
@@ -40,6 +40,9 @@ trivial_casts = { level = "warn", priority = -1 }
 trivial_numeric_casts = { level = "warn", priority = -1 }
 single_use_lifetimes = { level = "warn", priority = -1 }
 variant_size_differences = { level = "warn", priority = -1 }
+
+[workspace.lints.cargo]
+unused_dependencies = { level = "warn", priority = -1 }
 
 [workspace.lints.clippy]
 # enable all clippy lints
