@@ -19,10 +19,9 @@ pub fn load_config() -> Result<Config, ConfigError> {
 
     // create config with default value if file does not exist yet
     let config_file_path = config_path.join("config.json");
-    match File::create(&config_file_path) {
-        Ok(mut f) => f.write_all(serialized.as_bytes())?,
-        Err(_) => { /* nothing to do, file already exists */ }
-    };
+    if let Ok(mut f) = File::create(&config_file_path) {
+        f.write_all(serialized.as_bytes())?;
+    }
 
     Ok(Figment::new()
         .merge(Serialized::defaults(Config::default()))
