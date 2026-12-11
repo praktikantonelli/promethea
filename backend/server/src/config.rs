@@ -16,7 +16,9 @@ use std::{
 use tracing::Level;
 
 /// Creates the runtime config by merging the default values with the config file and environment
-/// variables.
+/// variables. 
+///
+/// The highest precedence is given to environment variables, which are prefixed with `PROMETHEA_APP_`, i.e., to override the port, set the environment variable `PROMETHEA_APP_PORT`.
 ///
 /// # Errors
 /// Returns an error if the config cannot be created, for example because the runtime path is
