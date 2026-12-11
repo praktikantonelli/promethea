@@ -1,3 +1,7 @@
+//! This library deals with reading runtime config values required for the web server to function.
+//! It initially writes a default config file to the file system and then uses the values from that
+//! file to configure things like the port and log level of the server. It optionally also takes
+//! environment variables into account.
 use figment::{
     Figment,
     providers::{Env, Format as _, Json, Serialized},
