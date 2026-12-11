@@ -38,7 +38,7 @@ pub fn load_config() -> Result<Config, ConfigError> {
     if let Err(e) = create_dir_all(config_path) {
         println!("Did not create config directory: {e}");
     }
-    if let Ok(mut f) = File::create(&config_file_path) {
+    if let Ok(mut f) = File::create_new(&config_file_path) {
         f.write_all(serialized.as_bytes())?;
     }
 
