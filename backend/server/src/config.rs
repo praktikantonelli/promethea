@@ -25,3 +25,10 @@ impl Default for Config {
         }
     }
 }
+
+#[derive(thiserror::Error, Debug)]
+pub enum ConfigError {
+    /// runtime path invalid.
+    #[error("Invalid runtime path")]
+    InvalidPath(#[from] path_lib::Error),
+}

@@ -1,5 +1,5 @@
 //! Sample backend code.
-use config::load_config;
+use config::{ConfigError, load_config};
 use inbound::serve;
 use std::io::Error as IOError;
 use std::net::SocketAddr;
@@ -25,4 +25,7 @@ enum PrometheaError {
     /// could not bind socket.
     #[error("Could not bind TCP listener: {0}")]
     Bind(#[from] IOError),
+    /// could not load runtime config.
+    #[error("Could not load config: {0}")]
+    Config(#[from] ConfigError),
 }
