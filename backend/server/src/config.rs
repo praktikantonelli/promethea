@@ -16,7 +16,7 @@ use std::{
 use tracing::Level;
 
 /// Creates the runtime config by merging the default values with the config file and environment
-/// variables. 
+/// variables.
 ///
 /// The highest precedence is given to environment variables, which are prefixed with `PROMETHEA_APP_`, i.e., to override the port, set the environment variable `PROMETHEA_APP_PORT`.
 ///
@@ -36,8 +36,10 @@ pub fn load_config() -> Result<Config, ConfigError> {
 
     // create config with default value if file does not exist yet
     let config_file_path = config_path.join("config.json");
-    if let Err(e) = create_dir_all(config_path) {
-        println!("Did not create config directory: {e}");
+    if let Err(e) = create_dir_all(config_path)
+        && e.kind() != AlreadyExistsError
+    {
+        return Err(e.into());
     }
     if let Ok(mut f) = File::create_new(&config_file_path) {
         f.write_all(serialized.as_bytes())?;
