@@ -2,8 +2,32 @@ use serde::{Deserialize, Serialize};
 use serde_with::{DisplayFromStr, serde_as};
 use tracing::Level;
 
-pub fn load_config() -> Result<Config, figment::Error> {
-    Ok(Config::default())
+/// Creates the runtime config by merging the default values with the config file and environment
+/// variables.
+///
+/// # Errors
+/// Returns an error if the config cannot be created, for example because the runtime path is
+/// invalid.
+pub fn load_config() -> Result<Config, ConfigError> {
+    let app_base = App::new("promethea")?;
+    let config_path = app_base.config();
+
+    // create default config
+    let default_config = Config::default();
+    let serialized = serde_json::to_string(&default_config)?;
+
+    // create config with default value if file does not exist yet
+    let config_file_path = config_path.join("config.json");
+    match File::create(&config_file_path) {
+        Ok(mut f) => f.write_all(serialized.as_bytes())?,
+        Err(_) => { /* nothing to do, file already exists */ }
+    };
+
+    Ok(Figment::new()
+        .merge(Serialized::defaults(Config::default()))
+        .merge(Json::file(config_file_path))
+        .merge(Env::prefixed("PROMETHEA_APP"))
+        .extract()?)
 }
 
 /// A collection of config values for the application.
