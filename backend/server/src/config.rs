@@ -44,7 +44,7 @@ pub fn load_config() -> Result<Config, ConfigError> {
     Ok(Figment::new()
         .merge(Serialized::defaults(Config::default()))
         .merge(Json::file(config_file_path))
-        .merge(Env::prefixed("PROMETHEA_APP"))
+        .merge(Env::prefixed("PROMETHEA_APP_"))
         .extract()?)
 }
 
