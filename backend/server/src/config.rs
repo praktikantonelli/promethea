@@ -53,6 +53,22 @@ pub struct Config {
     port: u16,
 }
 
+impl Config {
+    /// Getter method for the configured port.
+    #[inline]
+    #[must_use]
+    pub const fn get_port(&self) -> u16 {
+        self.port
+    }
+
+    /// Getter method for the maximum log level.
+    #[inline]
+    #[must_use]
+    pub const fn get_log_level(&self) -> Level {
+        self.log_level
+    }
+}
+
 impl Default for Config {
     #[inline]
     fn default() -> Self {
