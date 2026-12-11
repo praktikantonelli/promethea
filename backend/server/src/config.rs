@@ -62,7 +62,7 @@ pub enum ConfigError {
     Serialize(#[from] serde_json::Error),
     /// writing the config file failed.
     #[error("Failed to write config file")]
-    Write(#[from] std::io::Error),
+    Write(#[from] IOError),
     /// deserialization failed.
     #[error("Failed to deserializie config")]
     Deserialize(#[from] figment::Error),
