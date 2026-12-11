@@ -24,6 +24,7 @@ use tracing::Level;
 /// invalid.
 #[inline]
 #[allow(clippy::result_large_err, reason = "rarely used")]
+#[allow(clippy::print_stdout, reason = "runs before tracing is set up")]
 pub fn load_config() -> Result<Config, ConfigError> {
     let app_base = App::new("promethea")?;
     let config_path = app_base.config();
