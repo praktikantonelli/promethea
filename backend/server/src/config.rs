@@ -55,4 +55,13 @@ pub enum ConfigError {
     /// runtime path invalid.
     #[error("Invalid runtime path")]
     InvalidPath(#[from] path_lib::Error),
+    /// serialization failed
+    #[error("Failed to serialize config")]
+    Serialize(#[from] serde_json::Error),
+    /// writing the config file failed
+    #[error("Failed to write config file")]
+    Write(#[from] std::io::Error),
+    /// deserialization failed
+    #[error("Failed to deserializie config")]
+    Deserialize(#[from] figment::Error),
 }
