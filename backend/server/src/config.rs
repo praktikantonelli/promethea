@@ -9,7 +9,7 @@ pub fn load_config() -> Result<Config, figment::Error> {
 /// A collection of config values for the application.
 #[serde_as]
 #[derive(Serialize, Deserialize)]
-struct Config {
+pub struct Config {
     /// The default log level.
     #[serde_as(as = "DisplayFromStr")]
     log_level: Level,
