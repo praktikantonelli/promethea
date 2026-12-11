@@ -73,7 +73,7 @@ impl Default for Config {
     #[inline]
     fn default() -> Self {
         Self {
-            log_level: Level::INFO,
+            log_level: Level::DEBUG,
             port: 8080,
         }
     }
