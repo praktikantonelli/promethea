@@ -33,7 +33,7 @@ pub fn load_config() -> Result<Config, ConfigError> {
 
 /// A collection of config values for the application.
 #[serde_as]
-#[derive(Serialize, Deserialize)]
+#[derive(Serialize, Deserialize, Copy, Clone, Debug)]
 pub struct Config {
     /// The default log level.
     #[serde_as(as = "DisplayFromStr")]
