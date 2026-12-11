@@ -6,6 +6,7 @@ use std::net::SocketAddr;
 use tracing::Level;
 
 #[tokio::main]
+#[allow(clippy::result_large_err, reason = "rarely used")]
 async fn main() -> Result<(), PrometheaError> {
     tracing_subscriber::fmt()
         .with_max_level(Level::DEBUG)
