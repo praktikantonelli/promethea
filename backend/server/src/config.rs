@@ -9,6 +9,7 @@ use figment::{
 use path_lib::App;
 use serde::{Deserialize, Serialize};
 use std::io::Error as IOError;
+use std::io::ErrorKind::AlreadyExists as AlreadyExistsError;
 use std::{
     fs::{File, create_dir_all},
     io::Write as _,
