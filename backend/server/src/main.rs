@@ -3,18 +3,17 @@ use config::{ConfigError, load_config};
 use inbound::serve;
 use std::io::Error as IOError;
 use std::net::SocketAddr;
-use tracing::Level;
 
 #[tokio::main]
 #[allow(clippy::result_large_err, reason = "rarely used")]
 async fn main() -> Result<(), PrometheaError> {
-    tracing_subscriber::fmt()
-        .with_max_level(Level::DEBUG)
-        .init();
-
     let server_config = load_config()?;
 
-    let address = SocketAddr::from(([127, 0, 0, 1], 8080));
+    tracing_subscriber::fmt()
+        .with_max_level(server_config.get_log_level())
+        .init();
+
+    let address = SocketAddr::from(([127, 0, 0, 1], server_config.get_port()));
 
     serve(address).await?;
     Ok(())
