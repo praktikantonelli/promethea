@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 use serde_with::{DisplayFromStr, serde_as};
+use std::io::Error as IOError;
+use std::{fs::File, io::Write as _};
 use tracing::Level;
 
 /// Creates the runtime config by merging the default values with the config file and environment
