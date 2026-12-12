@@ -1,5 +1,6 @@
 use std::{io, net::SocketAddr};
 use tokio::net::TcpListener;
+use tokio::signal;
 
 use crate::routes::create_router;
 
@@ -11,5 +12,31 @@ use crate::routes::create_router;
 pub async fn serve(address: SocketAddr) -> io::Result<()> {
     let listener = TcpListener::bind(address).await?;
 
-    axum::serve(listener, create_router()).await
+    axum::serve(listener, create_router())
+        .with_graceful_shutdown(shutdown_signal())
+        .await
+}
+
+async fn shutdown_signal() {
+    let ctrl_c = async {
+        signal::ctrl_c()
+            .await
+            .expect("failed to install Ctrl+C handler");
+    };
+
+    #[cfg(unix)]
+    let terminate = async {
+        signal::unix::signal(signal::unix::SignalKind::terminate())
+            .expect("failed to install signal handler")
+            .recv()
+            .await;
+    };
+
+    #[cfg(not(unix))]
+    let terminate = std::future::pending::<()>();
+
+    tokio::select! {
+        _ = ctrl_c => {},
+        _ = terminate => {}
+    }
 }
