@@ -5,7 +5,7 @@ use crate::handlers::greet::greeting_handler;
 use crate::handlers::index::index_handler;
 use crate::state::AppState;
 use axum::body::Body;
-use axum::http::Request;
+use axum::http::{Request, StatusCode};
 use axum::{
     Router,
     routing::{get, post},
@@ -14,7 +14,8 @@ use outbound::fs::FileSystemAdapter;
 use outbound::metadata::MetadataProviderAdapter;
 use outbound::repository::RepositoryAdapter;
 use std::sync::Arc;
-use tower_http::{services::ServeDir, trace::TraceLayer};
+use std::time::Duration;
+use tower_http::{services::ServeDir, timeout::TimeoutLayer, trace::TraceLayer};
 #[cfg(debug_assertions)]
 use tower_livereload::LiveReloadLayer;
 
@@ -41,7 +42,10 @@ pub fn create_router() -> Router {
             ServeDir::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../frontend")),
         )
         .fallback(|| async { AppError::NotFound })
-        .layer(TraceLayer::new_for_http());
+        .layer((
+            TraceLayer::new_for_http(),
+            TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, Duration::from_secs(10)),
+        ));
 
     #[allow(clippy::shadow_reuse, reason = "name must remain")]
     #[cfg(debug_assertions)]
