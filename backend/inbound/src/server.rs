@@ -17,6 +17,7 @@ pub async fn serve(address: SocketAddr) -> io::Result<()> {
         .await
 }
 
+/// Listens asynchronously to the shutdown signal (Ctrl+C).
 async fn shutdown_signal() {
     let ctrl_c = async {
         signal::ctrl_c()
