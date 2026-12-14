@@ -36,6 +36,8 @@ pub fn create_router() -> Router {
         .route("/get-book", get(book_handler))
         .route("/greet-me", get(greeting_handler))
         .route("/dummy", post(dummy_handler))
+        .route("/slow", get(|| tokio::time::sleep(Duration::from_secs(5))))
+        .route("/forever", get(std::future::pending::<()>))
         .with_state(state)
         .nest_service(
             "/static",
