@@ -13,13 +13,14 @@ readme = "README.md"
 [dependencies]
 axum = "0.8.9"
 thiserror = { workspace = true }
-tower-http = { version = "0.7.1", features = ["fs", "trace"] }
+tower-http = { version = "0.7.1", features = ["fs", "trace", "timeout"] }
 tower-livereload = "0.10"
 tokio = { workspace = true }
 askama = "0.16.1"
 serde = { workspace = true }
 application = { path = "../application/" }
 outbound = { path = "../outbound/" }
+tracing = { workspace = true }
 
 [lints]
 workspace = true
