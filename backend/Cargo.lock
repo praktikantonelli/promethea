@@ -330,6 +330,7 @@ dependencies = [
  "tokio",
  "tower-http",
  "tower-livereload",
+ "tracing",
 ]
 
 [[package]]
