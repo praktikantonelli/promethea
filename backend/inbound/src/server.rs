@@ -1,3 +1,4 @@
+#[cfg(not(unix))]
 use std::future::pending;
 use std::{io, net::SocketAddr};
 use tokio::net::TcpListener;
