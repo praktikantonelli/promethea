@@ -20,6 +20,7 @@ pub async fn serve(address: SocketAddr) -> io::Result<()> {
 }
 
 /// Listens asynchronously to the shutdown signal (Ctrl+C).
+#[allow(clippy::expect_used, reason = "most ergonomic")]
 async fn shutdown_signal() {
     let ctrl_c = async {
         signal::ctrl_c()
