@@ -1,3 +1,4 @@
+use std::future::pending;
 use std::{io, net::SocketAddr};
 use tokio::net::TcpListener;
 use tokio::signal;
@@ -34,7 +35,7 @@ async fn shutdown_signal() {
     };
 
     #[cfg(not(unix))]
-    let terminate = std::future::pending::<()>();
+    let terminate = pending::<()>();
 
     tokio::select! {
         () = ctrl_c => {},
