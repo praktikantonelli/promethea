@@ -20,6 +20,7 @@ askama = "0.16.1"
 serde = { workspace = true }
 application = { path = "../application/" }
 outbound = { path = "../outbound/" }
+tracing = { workspace = true }
 
 [lints]
 workspace = true
