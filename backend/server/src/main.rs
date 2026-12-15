@@ -23,7 +23,7 @@ async fn main() -> Result<(), PrometheaError> {
     );
 
     serve(address).await?;
-    println!("Server shutdown completed");
+    info!("Server shutdown completed");
     Ok(())
 }
 
