@@ -8,3 +8,6 @@ Investigated projects are
 - audiobookshelf
 
 Bookorbit uses postgresql, the other four use sqlite. 
+
+# Engine
+For now, use SQLite. Seems capable enough and is simpler to set up, both in development and production.
