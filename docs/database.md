@@ -21,4 +21,3 @@ Because this is for a web server, place the database in the default location (e.
 Roughly stick to old schema with some more tables following the same rules on normalization.
 
 For example, `authors` table holding a unique author in each row, then a foreign key table that correlates books with authors.
-
