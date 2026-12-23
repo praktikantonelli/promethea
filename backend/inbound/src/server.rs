@@ -3,7 +3,6 @@ use std::future::pending;
 use std::{io, net::SocketAddr};
 use tokio::net::TcpListener;
 use tokio::signal;
-use tracing::info;
 
 use crate::routes::create_router;
 
@@ -44,5 +43,4 @@ async fn shutdown_signal() {
         () = ctrl_c => {},
         () = terminate => {}
     }
-    info!("Shutdown signal received");
 }
