@@ -15,7 +15,7 @@ For now, use SQLite. Seems capable enough and is simpler to set up, both in deve
 # Setup
 Create SQLite database in repository as dev environment?
 
-Because this is for a web server, place the database in the default location (e.g., `/var/lib/promethea`, ...)
+Because this is for a web server, place the database in the default location (e.g., `/var/lib/promethea`, ...). No need for a user-configurable database location.
 
 # Schema
 Roughly stick to old schema with some more tables following the same rules on normalization.
