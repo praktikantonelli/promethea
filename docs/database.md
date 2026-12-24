@@ -88,6 +88,8 @@ One possible solution would be to have the table that links a literary work with
 
 In this example, the physical book with ID `777` contains three literary works: IDs `123`, `124` and `125`.
 
+Omnibus support will also make reading progress harder to quantify because the progress made in an omnibus would not reflect on a single literary medium. 
+
 ## Wishlist
 The database shall support showing literary works that are not yet in the user's possession, a kind of wishlist. This should be possible both in a general fashion, on the basis of a literary work (e.g., "I want 'The Hobbit'", regardless of medium), and also in a more concrete fashion (e.g., "I want a physical copy of 'The Hobbit'").
 
