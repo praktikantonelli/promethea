@@ -59,3 +59,6 @@ For example, `authors` table holding a unique author in each row, then a foreign
 
 ## Relationships
 In general, the second normal form should be satisfied: Every non-prime attribute must depend on the whole set of attributes for every candidate key. For this, every entity gets its own unique ID and will only appear in each entity table once. One-to-many or many-to-one relationships will be modeled by linking these IDs together in separate tables. For example, in order to describe a literary work with multiple authors, the literary work is added once to its table, and each author is added once to the table of authors. Then the ID of the literary work is added to a table containing just work IDs and author IDs, once for every individual author.
+
+# Open Question
+The database shall be able to support so-called omnibus works; any kind of collection that would contain more than just one literary work, regardless of medium (physical, digital, audio). 
