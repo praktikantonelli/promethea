@@ -48,7 +48,7 @@ For example, `authors` table holding a unique author in each row, then a foreign
 - contains all information about a book series (title, description)
 - identifying column, a unique ID
 
-## Book
+## Physical Book
 - contains all information about a _physical_ book
 
 ## Ebook
