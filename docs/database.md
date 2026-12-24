@@ -62,3 +62,13 @@ In general, the second normal form should be satisfied: Every non-prime attribut
 
 # Open Question
 The database shall be able to support so-called omnibus works; any kind of collection that would contain more than just one literary work, regardless of medium (physical, digital, audio). 
+
+One possible solution would be to have the table that links a literary work with the concrete media allow a medium to appear multiple times with different literary works, e.g.,
+
+| Literary Work| Book |
+| -------- | ------- |
+| 123 | 777    |
+| 124 | 777     |
+| 125 | 777    |
+
+In this example, the physical book with ID `777` contains three literary works: IDs `123`, `124` and `125`.
