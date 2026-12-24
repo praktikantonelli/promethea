@@ -60,6 +60,19 @@ For example, `authors` table holding a unique author in each row, then a foreign
 ## Relationships
 In general, the second normal form should be satisfied: Every non-prime attribute must depend on the whole set of attributes for every candidate key. For this, every entity gets its own unique ID and will only appear in each entity table once. One-to-many or many-to-one relationships will be modeled by linking these IDs together in separate tables. For example, in order to describe a literary work with multiple authors, the literary work is added once to its table, and each author is added once to the table of authors. Then the ID of the literary work is added to a table containing just work IDs and author IDs, once for every individual author.
 
+## Reading Progress
+A table tracks the reading progress of each literary work. This progress should be _independent_ of the medium, i.e., an ebook and audiobook of the same literary work should show the same progress. Consuming one should add the same progress to the other.
+The table can track
+- start date
+- end date
+
+A second table tracks reading intervals. Each reading session gets added as one entry to the table. This table should track
+- the literary work's ID
+- the progress, possibly in percentage
+- possibly the time (but not require it -> manual timing entry is tedious but necessary for physical books and offline ebook reading)
+
+The general point of these tables is to allow some basic analytics of reading habits, speed, progress etc.
+
 # Open Question
 
 ## Omnibus Support
