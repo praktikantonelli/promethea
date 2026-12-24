@@ -32,3 +32,30 @@ Of course, the pool creation would be handled by the repository adapter, which w
 Roughly stick to old schema with some more tables following the same rules on normalization.
 
 For example, `authors` table holding a unique author in each row, then a foreign key table that correlates books with authors.
+
+# Details
+
+## Literary Work
+- contains all information about a piece of literature that holds _regardless_ of medium (e.g., title, series, author(s), ...)
+- also contains all information that does not need to be distinguished between media (e.g., page count)
+- identifying column, a unique ID
+
+## Author
+- contains all information about the author (name, description, image path?, ...)
+- identifying column, a unique ID
+
+## Series
+- contains all information about a book series (title, description)
+- identifying column, a unique ID
+
+## Book
+- contains all information about a _physical_ book
+
+## Ebook
+- contains all information about a _digital_ book
+
+## Audiobook
+- contains all information about an audiobook
+
+## Relationships
+In general, the second normal form should be satisfied: Every non-prime attribute must depend on the whole set of attributes for every candidate key. For this, every entity gets its own unique ID and will only appear in each entity table once. One-to-many or many-to-one relationships will be modeled by linking these IDs together in separate tables. For example, in order to describe a literary work with multiple authors, the literary work is added once to its table, and each author is added once to the table of authors. Then the ID of the literary work is added to a table containing just work IDs and author IDs, once for every individual author.
