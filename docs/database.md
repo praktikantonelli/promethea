@@ -61,6 +61,8 @@ For example, `authors` table holding a unique author in each row, then a foreign
 In general, the second normal form should be satisfied: Every non-prime attribute must depend on the whole set of attributes for every candidate key. For this, every entity gets its own unique ID and will only appear in each entity table once. One-to-many or many-to-one relationships will be modeled by linking these IDs together in separate tables. For example, in order to describe a literary work with multiple authors, the literary work is added once to its table, and each author is added once to the table of authors. Then the ID of the literary work is added to a table containing just work IDs and author IDs, once for every individual author.
 
 # Open Question
+
+## Omnibus Support
 The database shall be able to support so-called omnibus works; any kind of collection that would contain more than just one literary work, regardless of medium (physical, digital, audio). 
 
 One possible solution would be to have the table that links a literary work with the concrete media allow a medium to appear multiple times with different literary works, e.g.,
@@ -72,3 +74,22 @@ One possible solution would be to have the table that links a literary work with
 | 125 | 777    |
 
 In this example, the physical book with ID `777` contains three literary works: IDs `123`, `124` and `125`.
+
+## Wishlist
+The database shall support showing literary works that are not yet in the user's possession, a kind of wishlist. This should be possible both in a general fashion, on the basis of a literary work (e.g., "I want 'The Hobbit'", regardless of medium), and also in a more concrete fashion (e.g., "I want a physical copy of 'The Hobbit'").
+
+This still needs to be worked out further. 
+Determined details:
+1. when a _general_ wish exists, adding the literary work in _any_ medium satisfies it and should therefore remove the entry from the general wishlist
+2. when a _specific_ wish exists, adding the literary work in that exact medium satisfies it and should therefore remove the entry from the specific wishlist
+3. when a _specific_ wish exists, adding the literary work in _any other_ medium does _not_ satisfy the wish and therefore leaves the entry in the specific wishlist
+
+Open details:
+- when a specific wish is added, should a general wish be added to the wishlist as well?
+  - probably not, as this would make it more cumbersome to satisfy detail 1
+- how to handle ordering? 
+  - for example, if a general wish exists for book X and then a specific wish for book X is added, when is which wish fulfilled?
+  - if a specific wish exists and a general wish is added, when is which fulfilled?
+  - ideally, both scenarios result in the same behavior
+- how to handle a general wish for an already owned book?
+  - should be ignored/impossible to construct
