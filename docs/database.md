@@ -26,6 +26,7 @@ let pool = SqlitePool::connect(&url).await?;
 let pool = SqlitePool::connect("sqlite::memory:").await?;
 
 ```
+Of course, the pool creation would be handled by the repository adapter, which will likely take the URL as an argument to its constructor.
 
 # Schema
 Roughly stick to old schema with some more tables following the same rules on normalization.
