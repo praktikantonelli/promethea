@@ -105,13 +105,3 @@ Determined details:
 3. A specific wish exists and a general wish is added --> do nothing
 4. A specific wish exists and another specific with for the _same_ format is added --> do nothing
 5. A specific wish exists and another specific wish for a _different_ format is added --> add a second specific wish
-
-Open details:
-- when a specific wish is added, should a general wish be added to the wishlist as well?
-  - probably not, as this would make it more cumbersome to satisfy detail 1
-- how to handle ordering? 
-  - for example, if a general wish exists for book X and then a specific wish for book X is added, when is which wish fulfilled?
-  - if a specific wish exists and a general wish is added, when is which fulfilled?
-  - ideally, both scenarios result in the same behavior
-- how to handle a general wish for an already owned book?
-  - should be ignored/impossible to construct
