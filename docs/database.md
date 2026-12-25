@@ -99,6 +99,13 @@ Determined details:
 2. when a _specific_ wish exists, adding the literary work in that exact medium satisfies it and should therefore remove the entry from the specific wishlist
 3. when a _specific_ wish exists, adding the literary work in _any other_ medium does _not_ satisfy the wish and therefore leaves the entry in the specific wishlist
 
+### Ordering Scenarios
+1. A general wish exists and a specific wish is added --> replace the general wish with the specific one. 
+2. A general wish exists and a general wish is added --> do nothing
+3. A specific wish exists and a general wish is added --> do nothing
+4. A specific wish exists and another specific with for the _same_ format is added --> do nothing
+5. A specific wish exists and another specific wish for a _different_ format is added --> add a second specific wish
+
 Open details:
 - when a specific wish is added, should a general wish be added to the wishlist as well?
   - probably not, as this would make it more cumbersome to satisfy detail 1
