@@ -91,7 +91,7 @@ Determined details:
 
 When a book is already in the library, only a specific wish for a format that is not yet available can be added. A general wish for that book would immediately be satisfied, as would be a specific wish for the same format.
 
-# Open Question
+# Open Questions
 
 ## Omnibus Support
 The database shall be able to support so-called omnibus works; any kind of collection that would contain more than just one literary work, regardless of medium (physical, digital, audio). 
@@ -108,3 +108,9 @@ In this example, the physical book with ID `777` contains three literary works: 
 
 Omnibus support will also make reading progress harder to quantify because the progress made in an omnibus would not reflect on a single literary medium. 
 
+Options:
+- For each omnibus, store markers where which book ends (timestamps for audiobooks, page numbers for physical/digital books) --> relate overall progress to individual work progress
+  - needs manual entry for each omnibus, as this is not generally available metadata
+- Automatically figure out boundaries based on structure
+  - hard to say how difficult this is, but an ebook with multiple literary works inside may have an overall index, or each individual work may have the same repeating structure
+  - for audiobooks, rely on chapter names/numbering or other metadata
