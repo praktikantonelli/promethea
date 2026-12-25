@@ -105,3 +105,5 @@ Determined details:
 3. A specific wish exists and a general wish is added --> do nothing
 4. A specific wish exists and another specific with for the _same_ format is added --> do nothing
 5. A specific wish exists and another specific wish for a _different_ format is added --> add a second specific wish
+
+When a book is already in the library, only a specific wish for a format that is not yet available can be added. A general wish for that book would immediately be satisfied, as would be a specific wish for the same format.
