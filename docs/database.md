@@ -73,23 +73,6 @@ A second table tracks reading intervals. Each reading session gets added as one 
 
 The general point of these tables is to allow some basic analytics of reading habits, speed, progress etc.
 
-# Open Question
-
-## Omnibus Support
-The database shall be able to support so-called omnibus works; any kind of collection that would contain more than just one literary work, regardless of medium (physical, digital, audio). 
-
-One possible solution would be to have the table that links a literary work with the concrete media allow a medium to appear multiple times with different literary works, e.g.,
-
-| Literary Work| Book |
-| -------- | ------- |
-| 123 | 777    |
-| 124 | 777     |
-| 125 | 777    |
-
-In this example, the physical book with ID `777` contains three literary works: IDs `123`, `124` and `125`.
-
-Omnibus support will also make reading progress harder to quantify because the progress made in an omnibus would not reflect on a single literary medium. 
-
 ## Wishlist
 The database shall support showing literary works that are not yet in the user's possession, a kind of wishlist. This should be possible both in a general fashion, on the basis of a literary work (e.g., "I want 'The Hobbit'", regardless of medium), and also in a more concrete fashion (e.g., "I want a physical copy of 'The Hobbit'").
 
@@ -107,3 +90,21 @@ Determined details:
 5. A specific wish exists and another specific wish for a _different_ format is added --> add a second specific wish
 
 When a book is already in the library, only a specific wish for a format that is not yet available can be added. A general wish for that book would immediately be satisfied, as would be a specific wish for the same format.
+
+# Open Question
+
+## Omnibus Support
+The database shall be able to support so-called omnibus works; any kind of collection that would contain more than just one literary work, regardless of medium (physical, digital, audio). 
+
+One possible solution would be to have the table that links a literary work with the concrete media allow a medium to appear multiple times with different literary works, e.g.,
+
+| Literary Work| Book |
+| -------- | ------- |
+| 123 | 777    |
+| 124 | 777     |
+| 125 | 777    |
+
+In this example, the physical book with ID `777` contains three literary works: IDs `123`, `124` and `125`.
+
+Omnibus support will also make reading progress harder to quantify because the progress made in an omnibus would not reflect on a single literary medium. 
+
