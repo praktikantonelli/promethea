@@ -9,4 +9,4 @@ pub mod use_cases;
 // Re-exports
 pub use ports::fs::FileSystemPort;
 pub use ports::metadata::MetadataProviderPort;
-pub use ports::repository::RepositoryPort;
+pub use ports::repository::{RepositoryError, RepositoryPort};
