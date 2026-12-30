@@ -1,0 +1,22 @@
+[package]
+name = "infra"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+categories = ["server", "backend", "rust"]
+keywords = ["books", "library", "e-book"]
+license = "MIT"
+repository = "https://github.com/praktikantonelli/promethea"
+description = "Promethea's infrastructure code"
+readme = "README.md"
+
+[dependencies]
+figment = { version = "0.10.19", features = ["json", "env"] }
+path-lib = "1.3.0"
+serde_json = "1.0.157"
+serde = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true
