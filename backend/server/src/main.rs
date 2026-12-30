@@ -24,6 +24,14 @@ async fn main() -> Result<(), PrometheaError> {
     let server = build_server(config);
     serve(address).await?;
     info!("Server shutdown completed");
+
+    // let configuration = get_configuration()?;
+    //
+    // let server = build(configuration).await?;
+    //
+    // server.await?;
+    // Ok(())
+
     Ok(())
 }
 
