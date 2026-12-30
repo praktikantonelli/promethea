@@ -15,3 +15,6 @@ pub mod handlers;
 /// axum server setup.
 mod server;
 pub use server::serve;
+
+/// server config.
+mod config;
