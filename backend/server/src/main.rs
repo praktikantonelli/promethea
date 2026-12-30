@@ -1,6 +1,5 @@
 //! Sample backend code.
-use config::{ConfigError, load_config};
-use inbound::serve;
+use inbound::build_server;
 use std::io::Error as IOError;
 use std::net::SocketAddr;
 use tracing::info;
@@ -22,6 +21,7 @@ async fn main() -> Result<(), PrometheaError> {
         trace_level.to_string()
     );
 
+    let server = build_server(config);
     serve(address).await?;
     info!("Server shutdown completed");
     Ok(())
