@@ -21,6 +21,7 @@ serde = { workspace = true }
 application = { path = "../application/" }
 outbound = { path = "../outbound/" }
 tracing = { workspace = true }
+figment = { version = "0.10.19", features = ["json", "env"] }
 
 [lints]
 workspace = true

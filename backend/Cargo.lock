@@ -780,6 +780,7 @@ dependencies = [
  "application",
  "askama",
  "axum",
+ "figment",
  "outbound",
  "serde",
  "thiserror",
@@ -1238,7 +1239,6 @@ dependencies = [
 name = "server"
 version = "0.1.0"
 dependencies = [
- "figment",
  "inbound",
  "path-lib",
  "pretty-error-debug",
