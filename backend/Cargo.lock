@@ -782,7 +782,9 @@ dependencies = [
  "axum",
  "figment",
  "outbound",
+ "path-lib",
  "serde",
+ "serde_json",
  "thiserror",
  "tokio",
  "tower-http",
@@ -1240,10 +1242,8 @@ name = "server"
 version = "0.1.0"
 dependencies = [
  "inbound",
- "path-lib",
  "pretty-error-debug",
  "serde",
- "serde_json",
  "thiserror",
  "tokio",
  "tracing",
