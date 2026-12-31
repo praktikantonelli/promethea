@@ -1251,6 +1251,7 @@ name = "server"
 version = "0.1.0"
 dependencies = [
  "inbound",
+ "infra",
  "pretty-error-debug",
  "serde",
  "thiserror",

@@ -16,6 +16,7 @@ thiserror = { workspace = true }
 tracing-subscriber = { version = "0.3.23" }
 tokio = { workspace = true }
 inbound = { path = "../inbound/" }
+infra = { path = "../infra" }
 serde = { workspace = true }
 
 # These depenendies are simply used for a better user experience, having access logs in the
