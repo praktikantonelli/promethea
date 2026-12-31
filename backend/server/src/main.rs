@@ -1,6 +1,6 @@
 //! Sample backend code.
 use inbound::build_server;
-use config::load_config;
+use infra::config::load_config;
 use std::io::Error as IOError;
 use std::net::SocketAddr;
 use tracing::info;
