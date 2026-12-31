@@ -22,7 +22,6 @@ async fn main() -> Result<(), PrometheaError> {
         trace_level.to_string()
     );
 
-    let server = build_server(config);
     serve(address).await?;
     info!("Server shutdown completed");
 
