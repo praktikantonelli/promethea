@@ -1,6 +1,12 @@
 use crate::config::Config;
+use axum::Router;
+use inbound::routes::create_router;
 
-pub struct Application;
+/// The whole application of promethea, bundles a router, a server and everything else.
+pub struct Application {
+    /// The HTTP router of promethea
+    router: Router,
+}
 
 impl Application {
     pub fn build(config: Config) -> Result<Self, String> {}

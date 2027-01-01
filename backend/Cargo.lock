@@ -804,6 +804,7 @@ name = "infra"
 version = "0.1.0"
 dependencies = [
  "figment",
+ "inbound",
  "path-lib",
  "serde",
  "serde_json",
