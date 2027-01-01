@@ -1,4 +1,4 @@
-use crate::config::Config;
+use crate::{config::Config, state::AppState};
 use axum::Router;
 use inbound::routes::create_router;
 use std::net::SocketAddr;
@@ -10,6 +10,8 @@ pub struct Application {
     router: Router,
     /// The listener for network calls.
     listener: TcpListener,
+    /// The state for each HTTP request.
+    state: AppState,
 }
 
 impl Application {
