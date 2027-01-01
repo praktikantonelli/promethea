@@ -9,7 +9,11 @@ pub struct Application {
 }
 
 impl Application {
-    pub fn build(config: Config) -> Result<Self, String> {}
+    pub fn build(config: Config) -> Result<Self, String> {
+        let router = create_router();
+
+        Ok(Self { router })
+    }
 
     async fn run_until_stopped(&self) -> io::Result<()> {
         // put axum::serve() in here
