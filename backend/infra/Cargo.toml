@@ -19,6 +19,7 @@ tracing = { workspace = true }
 thiserror = { workspace = true }
 inbound = { path = "../inbound/" }
 axum = { workspace = true }
+tokio = { workspace = true }
 
 [lints]
 workspace = true
