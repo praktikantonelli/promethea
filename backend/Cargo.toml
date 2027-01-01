@@ -15,6 +15,7 @@ tokio = { version = "1.52.3", features = [
   "signal",
 ] }
 serde = { version = "1.0.217", features = ["derive"] }
+axum = "0.8.9"
 
 [workspace.lints.rust]
 # enable all Rust lints

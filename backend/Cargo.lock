@@ -803,6 +803,7 @@ dependencies = [
 name = "infra"
 version = "0.1.0"
 dependencies = [
+ "axum",
  "figment",
  "inbound",
  "path-lib",
