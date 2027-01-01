@@ -4,7 +4,7 @@
 pub mod config;
 
 /// The whole application.
-pub mod application;
+pub mod app;
 
 /// The HTTP server's state.
 pub mod state;

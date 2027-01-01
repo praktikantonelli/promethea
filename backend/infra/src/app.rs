@@ -5,7 +5,7 @@ use std::net::SocketAddr;
 use tokio::net::TcpListener;
 
 /// The whole application of promethea, bundles a router, a server and everything else.
-pub struct Application {
+pub struct App {
     /// The HTTP router of promethea.
     router: Router,
     /// The listener for network calls.
@@ -14,7 +14,7 @@ pub struct Application {
     state: AppState,
 }
 
-impl Application {
+impl App {
     pub async fn build(config: Config) -> Result<Self, String> {
         let router = create_router();
 
